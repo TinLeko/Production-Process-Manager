@@ -1,0 +1,55 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             x:Class="PPM.Desktop.Views.LoginView">
+
+  <Border Padding="46"
+          VerticalAlignment="Center"
+          HorizontalAlignment="Center"
+          CornerRadius="10">
+    <StackPanel Spacing="12">
+      <TextBlock Text="Production Process Manager"
+        FontSize="24"
+        FontWeight="Bold"
+        HorizontalAlignment="Center"></TextBlock>
+      <Border Height="2"
+        Background="IndianRed"
+        Margin="0, 6"></Border>
+      <TextBlock Text="Log in to access workstation"
+        Opacity="0.8"
+        FontSize="16"
+        HorizontalAlignment="Center"></TextBlock>
+
+      <Border Height="2"
+        Margin="0, 6"></Border>
+        
+      <TextBox Watermark="Enter email"
+        Text="{Binding Email}"></TextBox>
+      <TextBox Watermark="Enter password"
+        Text="{Binding Password}"
+        PasswordChar="*"></TextBox>
+      
+      <Border Height="2"
+      Margin="0, 6"></Border>
+      
+      <Button
+        Content="Log in"
+        Command="{Binding LoginCommand}"
+        FontWeight="DemiBold"
+        Foreground="White"
+        HorizontalAlignment="Stretch"
+        HorizontalContentAlignment="Center"
+        Background="IndianRed"></Button>
+
+      <TextBlock Text="{Binding ErrorMessage}"
+                 Foreground="IndianRed"
+                 TextWrapping="Wrap"
+                 IsVisible="{Binding HasError}"></TextBlock>
+
+      <ProgressBar IsIndeterminate="True"
+        Foreground="IndianRed"
+        IsVisible="{Binding IsBusy}"></ProgressBar>
+    </StackPanel>
+  </Border>
+</UserControl>

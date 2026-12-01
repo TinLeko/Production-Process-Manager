@@ -1,0 +1,34 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:PPM.Desktop.ViewModels"
+             xmlns:views="using:PPM.Desktop.Views"
+             x:Class="PPM.Desktop.App"
+             xmlns:local="using:PPM.Desktop"
+             RequestedThemeVariant="Default">
+             <!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
+
+    <Application.DataTemplates>
+    <DataTemplate DataType="vm:LoginViewModel">
+      <views:LoginView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:AdminViewModel">
+      <views:AdminView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:WorkPositionsViewModel">
+      <views:WorkPositionsView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:UsersViewModel">
+      <views:UsersView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:WorkPositionEditorViewModel">
+      <views:WorkPositionEditorView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:UserWorkstationViewModel">
+      <views:UserWokstationView />
+    </DataTemplate>
+  </Application.DataTemplates>
+  
+    <Application.Styles>
+        <FluentTheme />
+    </Application.Styles>
+</Application>

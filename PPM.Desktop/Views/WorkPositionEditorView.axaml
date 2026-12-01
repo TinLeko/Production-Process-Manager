@@ -1,0 +1,70 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             x:Class="PPM.Desktop.Views.WorkPositionEditorView">
+  <UserControl.Styles>
+    <Style Selector="Button.redButton /template/ ContentPresenter">
+      <Setter Property="Background" Value="IndianRed" />
+      <Setter Property="BorderBrush" Value="IndianRed" />
+      <Setter Property="Foreground" Value="White" />
+    </Style>
+    <Style Selector="Button.redButton:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="IndianRed" />
+    </Style>
+    <Style Selector="Button.redButton:pressed /template/ ContentPresenter">
+      <Setter Property="Background" Value="IndianRed" />
+    </Style>
+  </UserControl.Styles>
+  
+  <DockPanel Margin="24">
+    <TextBlock DockPanel.Dock="Top" Text="{Binding Title}"></TextBlock>
+    
+    <StackPanel Spacing="8"
+    Margin="0, 20, 0, 0"
+    DockPanel.Dock="Bottom">
+    <TextBlock Text = "Work Position Name"
+      FontWeight="DemiBold"></TextBlock>
+    <TextBox Watermark= "e.g. Assembly Station"
+      Text="{Binding Name}"
+      MaxLength="100"
+      Width="250"></TextBox>
+
+    <Border Height="2"
+      Background="IndianRed"
+      Margin="0, 6"></Border>
+
+    <TextBlock Text = "Work Position Description"
+      FontWeight="DemiBold"></TextBlock>
+    <TextBox Watermark= "What does the worker do?"
+      Text="{Binding Description}"
+      AcceptsReturn="True"
+      TextWrapping="Wrap"
+      MaxLength="1000"
+      Height="160"></TextBox>
+    
+    <StackPanel DockPanel.Dock="Bottom"
+      Orientation="Horizontal"
+      HorizontalAlignment="Right"
+      Spacing="8"
+      Margin="0, 12, 0, 0">
+    <TextBlock Text="{Binding ErrorMessage}"
+      Foreground="IndianRed"
+      VerticalAlignment="Center"
+      MaxWidth="520"
+      TextWrapping="Wrap"
+      IsVisible="{Binding HasError}"></TextBlock>
+    <Button Content="Save"
+      Command="{Binding SaveCommand}"
+      Classes="redButton"
+      CornerRadius="5"></Button>
+    <Button Content="Cancel"
+      Command="{Binding CancelCommand}"
+      FontWeight="DemiBold"
+      Padding="7"
+      CornerRadius="6"></Button>
+    </StackPanel>
+
+    </StackPanel>
+  </DockPanel>
+</UserControl>

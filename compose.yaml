@@ -1,0 +1,39 @@
+# Please refer https://aka.ms/HTTPSinContainer on how to setup an https developer certificate for your ASP.NET Core service.
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: ppm-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-rootpassword}
+      MYSQL_DATABASE: ppm
+      MYSQL_USER: ppm
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-ppmpass}
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  ppmapi:
+    image: ppmapi
+    build:
+      context: .
+      dockerfile: PPM.Api/Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ConnectionStrings__DefaultConnection: "Server=db;Port=3306;Database=ppm;User=ppm;Password=${MYSQL_PASSWORD:-ppmpass};"
+      JWT__SigningKey: ${JWT_SIGNING_KEY:-development-only-key-replace-me-in-real-use-0123456789-abcdefghijklmnopqrstuvwxyz}
+    ports:
+      - "5235:5235"
+
+volumes:
+  mysql-data:

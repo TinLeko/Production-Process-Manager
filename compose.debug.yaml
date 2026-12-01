@@ -1,0 +1,16 @@
+# Please refer https://aka.ms/HTTPSinContainer on how to setup an https developer certificate for your ASP.NET Core service.
+
+services:
+  ppmapi:
+    image: ppmapi
+    build:
+      context: .
+      dockerfile: PPM.Api/Dockerfile
+      args:
+        - configuration=Debug
+    ports:
+      - 5235:5235
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+    volumes:
+      - ~/.vsdbg:/remote_debugger:rw

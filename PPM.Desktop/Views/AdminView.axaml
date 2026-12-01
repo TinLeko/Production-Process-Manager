@@ -1,0 +1,44 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             x:Class="PPM.Desktop.Views.AdminView">
+  <UserControl.Styles>
+  <Style Selector="TabItem:selected /template/ Border#PART_SelectedPipe">
+      <Setter Property="Background" Value="IndianRed" />
+    </Style>
+  </UserControl.Styles>
+
+  <DockPanel>
+    <Border DockPanel.Dock="Top"
+      Padding="20"
+      Margin="4">
+      <Grid ColumnDefinitions="*,Auto">
+        <StackPanel Spacing="4">
+          <TextBlock Text="Administration"
+            FontSize="24"
+            FontWeight="Bold"></TextBlock>
+          <TextBlock Text="{Binding SignedInAs, StringFormat=Signed in as {0}}"></TextBlock>
+          </StackPanel>
+          <Button Grid.Column="1"
+            Content="Sign out"
+            Command="{Binding LogoutCommand}"
+            FontWeight="DemiBold"
+            Foreground="White"
+            Background="IndianRed"
+            HorizontalAlignment="Right"></Button>
+      </Grid>
+    </Border>
+
+    <TabControl Margin="18">
+      <TabItem Header="Work positions"
+        FontWeight="DemiBold">
+      <ContentControl Content="{Binding WorkPositions}"></ContentControl>
+      </TabItem>
+      <TabItem Header="Users"
+        FontWeight="DemiBold">
+      <ContentControl Content="{Binding Users}"></ContentControl>
+      </TabItem>
+    </TabControl>
+  </DockPanel>
+</UserControl>

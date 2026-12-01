@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="PPM.Api/PPM.Api.csproj" />
+  <Project Path="PPM.Desktop/PPM.Desktop.csproj" />
+  <Project Path="PPM.Shared/PPM.Shared.csproj" />
+</Solution>
