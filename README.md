@@ -1,3 +1,3 @@
-docker compose up --build
-dotnet run --project .\PPM.Desktop\PPM.Desktop.csproj
-http://localhost:5235
+docker compose up --build<br>
+dotnet run --project .\PPM.Desktop\PPM.Desktop.csproj<br>
+http://localhost:5235<br>
